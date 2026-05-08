@@ -1,0 +1,47 @@
+.app-container {
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.grid-container {
+  display: grid;
+  /* 40px for row headers, 120px for each cell */
+  grid-template-columns: 40px repeat(10, 120px);
+  gap: 1px;
+  background-color: #ccc;
+  border: 1px solid #bbb;
+  width: fit-content;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.cell {
+  background-color: white;
+  border: none;
+  padding: 0 8px;
+  height: 32px;
+  text-align: left;
+  outline: none;
+  font-size: 14px;
+  transition: background-color 0.1s;
+}
+
+.cell:focus {
+  background-color: #e8f0fe;
+  box-shadow: inset 0 0 0 2px #1a73e8;
+  z-index: 10;
+}
+
+.header {
+  background-color: #f1f3f4;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 11px;
+  color: #5f6368;
+  border-right: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+  user-select: none;
+}
