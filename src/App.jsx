@@ -9,7 +9,7 @@ function App() {
   const [gridData, setGridData] = useState({});
   const [editingCell, setEditingCell] = useState(null);
 
-  // Core Engine: Solves formulas and handles dependency chains
+  
   const evaluateCell = (id, input, visited = new Set()) => {
     if (!input || !input.startsWith('=')) return input;
 
@@ -25,6 +25,10 @@ function App() {
         const targetRawValue = gridData[match] || "0";
         return evaluateCell(match, targetRawValue, new Set(visited));
       });
+
+      
+      if (readyToSolve.includes("#CIRCULAR")) return "#CIRCULAR";
+      if (readyToSolve.includes("#ERROR")) return "#ERROR";
 
       return evaluate(readyToSolve);
     } catch (err) {
